@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symz3-check"
+version = "1.0.0"
+description = "Sandboxed SymPy + Z3 SMT line-by-line mathematical derivation verifier with domain auditing and concrete counterexamples."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "sympy>=1.12",
+    "z3-solver>=4.12",
+]
+keywords = ["sympy", "z3", "smt", "formal-verification", "math", "latex", "proof-checker"]
+
+[project.scripts]
+symz3-check = "symz3_check.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
